@@ -1,0 +1,25 @@
+.zf-topbar {
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between;
+  height:64px;
+  padding:0 24px; 
+  background:#248bda; 
+  color:#fff;
+}
+.brand { 
+    font-weight:800; 
+    font-size:24px; 
+    letter-spacing:.3px; 
+}
+.menu a { 
+    margin:0 12px; 
+    color:#cfe1ff; 
+    text-decoration:none; 
+    font-weight:600; 
+}
+.menu a.active { 
+    color:#fff;
+    border-bottom:2px solid #fff; 
+    padding-bottom:6px; 
+}

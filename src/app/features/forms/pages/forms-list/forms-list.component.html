@@ -1,0 +1,48 @@
+<div class="forms-wrap">
+  <h2>All Forms</h2>
+
+  <mat-form-field appearance="outline" class="search">
+    <mat-label>Search...</mat-label>
+    <input matInput (keyup)="applyFilter($event.target?.value || '')" />
+    <button mat-icon-button matSuffix (click)="applyFilter('')">
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <div class="list">
+    <mat-card class="row" *ngFor="let f of view">
+      <div class="left">
+        <mat-icon>description</mat-icon>
+        <div class="title">{{ f.name }}</div>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <div class="label">Created:</div>
+          <div class="value">{{ f.createdAt }}</div>
+        </div>
+        <div class="col">
+          <div class="label">Modified:</div>
+          <div class="value">{{ f.updatedAt }}</div>
+        </div>
+        <div class="col">
+          <div class="label">Owner:</div>
+          <div class="value">{{ f.owner }}</div>
+        </div>
+        <div class="col">
+          <div class="label">Submissions:</div>
+          <div class="value">{{ f.submissions }}</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-icon-button matTooltip="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-card>
+  </div>
+</div>

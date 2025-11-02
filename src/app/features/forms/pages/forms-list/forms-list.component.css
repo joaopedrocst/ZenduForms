@@ -1,0 +1,11 @@
+.forms-wrap { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.search { width: 320px; margin: 12px 0 20px; }
+
+.list { display: grid; gap: 12px; }
+.row { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+.left { display: flex; align-items: center; gap: 10px; min-width: 260px; }
+.title { font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; flex: 1; }
+.col .label { color: #777; font-size: 12px; }
+.col .value { font-size: 14px; }
+.actions { display: flex; gap: 6px; }

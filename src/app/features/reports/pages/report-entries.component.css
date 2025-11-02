@@ -1,0 +1,9 @@
+.entries-wrap { padding: 8px 0; }
+.entries-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.entries-toolbar .spacer { flex: 1; }
+.search { width: 280px; }
+.filter { width: 200px; }
+
+.table-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 8px; padding: 8px; }
+mat-paginator { border-top: 1px solid #eee; margin-top: 8px; }
+.foot { padding: 8px 4px; color: #666; font-size: 12px; }

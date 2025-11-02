@@ -1,0 +1,165 @@
+.page {
+  padding: 28px 32px 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search {
+  width: 360px;
+  min-width: 260px;
+}
+
+.add mat-icon {
+  margin-right: 6px;
+}
+
+.sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.sort {
+  width: 160px;
+}
+
+/* LISTA */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "left cols actions";
+  align-items: center;
+
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 14px 14px 14px;
+  transition: box-shadow .15s ease, border-color .15s ease;
+  cursor: pointer;
+}
+
+.row:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+.left {
+  grid-area: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+}
+
+.avatar {
+  font-size: 22px;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  color: #111827;
+  border: 2px solid #111827;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.cols {
+  grid-area: cols;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 26px;
+  align-items: center;
+  justify-content: start;
+}
+
+.col .label {
+  color: #6b7280;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.col .value {
+  font-size: 14px;
+}
+
+.col.owner { min-width: 220px; }
+.col.form  { min-width: 220px; }
+.linklike { color: #1976d2; }
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  gap: 8px;
+  justify-self: end;
+}
+
+/* Pager alinhado à direita */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .cols {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(160px, auto));
+    gap: 10px 24px;
+  }
+  .row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "left actions"
+      "cols actions";
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .header-right {
+    justify-content: space-between;
+  }
+  .search { width: 100%; }
+}

@@ -1,0 +1,67 @@
+<section class="builder">
+  <div class="toolbar">
+    <button mat-icon-button (click)="back()"><mat-icon>arrow_back</mat-icon></button>
+    <div class="title">
+      <div class="main">{{ report?.name || 'No Trips' }}</div>
+      <div class="sub">Form: <a class="link">{{ report?.form || 'No Trips' }}</a></div>
+    </div>
+  </div>
+
+  <mat-tab-group class="tabs" [dynamicHeight]="true">
+    <!-- TAB BUILDER -->
+    <mat-tab label="Builder">
+      <div class="content">
+        <aside class="side">
+          <mat-card class="side-card">
+            <div class="side-title">Report Options</div>
+            <nav class="side-nav">
+              <a class="active">General</a>
+              <a>Custom Filters</a>
+              <a>Show/Hide Columns</a>
+            </nav>
+          </mat-card>
+        </aside>
+
+        <main class="main">
+          <h3>General Settings</h3>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Report Name</mat-label>
+            <input matInput [(ngModel)]="name">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Measurement System</mat-label>
+            <mat-select [(ngModel)]="measure">
+              <mat-option *ngFor="let m of measures" [value]="m">{{ m }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Date Format</mat-label>
+            <mat-select [(ngModel)]="dateFormat">
+              <mat-option *ngFor="let f of dateFormats" [value]="f">{{ f }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>TimeZone</mat-label>
+            <mat-select [(ngModel)]="timezone">
+              <mat-option *ngFor="let z of timezones" [value]="z">{{ z }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="actions">
+            <button mat-stroked-button color="primary" (click)="back()">Cancel</button>
+            <button mat-flat-button color="primary" (click)="save()">Save</button>
+          </div>
+        </main>
+      </div>
+    </mat-tab>
+
+    <!-- TAB ENTRIES -->
+    <mat-tab label="Entries">
+      <app-report-entries [reportId]="report?.id!"></app-report-entries>
+    </mat-tab>
+  </mat-tab-group>
+</section>

@@ -1,0 +1,59 @@
+.wrap {
+  padding: 24px;
+}
+
+.title {
+  font-size: 24px;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+.card {
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.col {
+  width: 100%;
+}
+
+.actions-inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fab.add {
+  background: #34c759; /* verde */
+  color: #fff;
+}
+
+.fab.remove {
+  background: #ff7a45; /* laranja */
+  color: #fff;
+}
+
+.save-area {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+}
+
+.save-btn {
+  width: 130px;
+  height: 40px;
+  font-weight: 600;
+}

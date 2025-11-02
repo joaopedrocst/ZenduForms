@@ -1,0 +1,60 @@
+<section class="wrap">
+  <h1 class="title">Workflow</h1>
+  <p class="subtitle">
+    Create Tasks for drivers that occur when trigger Geotab Rules,
+    but have not completed the related form by the due date
+  </p>
+
+  <mat-card class="card">
+    <div class="row" *ngFor="let r of rows.controls; let i = index" [formGroup]="r">
+      <!-- Pick Geotab Rule -->
+      <mat-form-field appearance="outline" class="col">
+        <mat-select formControlName="ruleId">
+          <mat-option *ngFor="let g of geotabRules" [value]="g.id">{{ g.name }}</mat-option>
+        </mat-select>
+        <button mat-icon-button matSuffix disableRipple>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <!-- Pick up Related Form -->
+      <mat-form-field appearance="outline" class="col">
+        <mat-select formControlName="relatedFormId">
+          <mat-option *ngFor="let f of relatedForms" [value]="f.id">{{ f.name }}</mat-option>
+        </mat-select>
+        <button mat-icon-button matSuffix disableRipple>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <!-- Set Due Date for Form -->
+      <mat-form-field appearance="outline" class="col">
+        <input
+          matInput
+          [matDatepicker]="dp"
+          placeholder="Set Due Date for Form"
+          formControlName="dueDate"
+        />
+        <button mat-icon-button matPrefix disableRipple>
+          <mat-icon>calendar_today</mat-icon>
+        </button>
+        <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+        <mat-datepicker #dp></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Add / Remove -->
+      <div class="actions-inline">
+        <button mat-mini-fab color="primary" class="fab add" (click)="addRow()" aria-label="add">
+          <mat-icon>add</mat-icon>
+        </button>
+        <button mat-mini-fab class="fab remove" (click)="removeRow(i)" aria-label="remove">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-card>
+
+  <div class="save-area">
+    <button mat-flat-button color="primary" class="save-btn" (click)="save()">Save</button>
+  </div>
+</section>

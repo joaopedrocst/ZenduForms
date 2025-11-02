@@ -1,0 +1,36 @@
+.history-container {
+  padding: 24px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.search-field, .date-field {
+  flex: 1;
+}
+
+table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th.mat-header-cell {
+  font-weight: bold;
+}
+
+.action-link {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #666;
+}

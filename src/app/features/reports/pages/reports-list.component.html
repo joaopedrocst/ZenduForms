@@ -1,0 +1,79 @@
+<div class="page">
+
+  <div class="header">
+    <h1>All Reports</h1>
+
+    <div class="header-right">
+      <mat-form-field appearance="outline" class="search">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput placeholder="Search…" [ngModel]="q" (ngModelChange)="applyFilter($event)" />
+      </mat-form-field>
+
+      <button
+  mat-stroked-button
+  color="primary"
+  class="add"
+  [routerLink]="['/reports/create']">
+  + Add new Report
+</button>
+
+
+      <div class="sort-wrap">
+        <span class="sort-label">Sort by:</span>
+        <mat-form-field appearance="outline" class="sort">
+          <mat-select [(value)]="sortBy" (selectionChange)="changeSort($event.value)">
+            <mat-option value="newest">Newest</mat-option>
+            <mat-option value="oldest">Oldest</mat-option>
+            <mat-option value="name">Name (A–Z)</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTA EM LINHAS -->
+  <div class="list">
+    <div class="row" *ngFor="let r of pageItems" (click)="open(r)" tabindex="0">
+      <div class="left">
+        <mat-icon class="avatar" aria-hidden="true">insights</mat-icon>
+        <div class="title">{{ r.name }}</div>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <div class="label">Created:</div>
+          <div class="value">{{ toDate(r.createdAt) | date:'MMM d, y' }}</div>
+        </div>
+
+        <div class="col">
+          <div class="label">Modified:</div>
+          <div class="value">{{ toDate(r.updatedAt) | date:'MMM d, y' }}</div>
+        </div>
+
+        <div class="col owner">
+          <div class="label">Owner:</div>
+          <div class="value">{{ r.owner }}</div>
+        </div>
+
+        <div class="col form">
+          <div class="label">Form:</div>
+          <div class="value linklike">{{ r.form }}</div>
+        </div>
+      </div>
+
+      <div class="actions" (click)="$event.stopPropagation()">
+        <button mat-icon-button color="warn" aria-label="Delete" (click)="confirmDelete(r)">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-icon-button color="primary" aria-label="Edit" (click)="edit(r)">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGINAÇÃO -->
+  <div class="pager">
+    <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<section class="create-report">
+  <h2>Create a new report</h2>
+
+  <mat-card class="form-card">
+    <form (ngSubmit)="save()">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Report Name</mat-label>
+        <input matInput [(ngModel)]="name" name="name" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Select Form</mat-label>
+        <mat-select [(ngModel)]="form" name="form" required>
+          <mat-option *ngFor="let f of forms" [value]="f">{{ f }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-stroked-button color="primary" routerLink="/reports">Cancel</button>
+        <button mat-flat-button color="primary" type="submit">Create</button>
+      </div>
+    </form>
+  </mat-card>
+</section>

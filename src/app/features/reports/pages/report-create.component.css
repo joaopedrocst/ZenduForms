@@ -1,0 +1,20 @@
+.create-report {
+  max-width: 500px;
+  margin: 60px auto;
+  text-align: center;
+}
+.form-card {
+  padding: 32px;
+  background: #f8f9fb;
+  border-radius: 12px;
+}
+.full {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
